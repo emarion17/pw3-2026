@@ -1,0 +1,134 @@
+@startuml
+
+title Diagrama de Classes - Ingresso
+
+class Pedido {
+  - id: Integer
+  - dataCriacao: LocalDateTime
+}
+
+class Ingresso {
+  - id: Integer
+  - preco: Double
+}
+
+class Sessao {
+  - id: Integer
+  - data: LocalDate
+  - horario: LocalTime
+  - preco: Double
+}
+
+class Assento {
+  - id: Integer
+  - fileira: String
+  - posicao: Integer
+}
+
+class Sala {
+  - id: Integer
+  - nome: String
+  - preco: Double
+}
+
+class Filme {
+  - id: Long
+  - nome: String
+  - duracao: Duration
+  - ano: Integer
+  - capa: String
+  - diretor: String
+  - elenco: String
+  - descricao: String
+  - avaliacao: Double
+}
+
+enum StatusPedidoEnum {
+  PENDENTE
+  CANCELADO
+  CONCLUIDO
+}
+
+enum TipoIngressoEnum {
+  INTEIRO
+  ESTUDANTE
+  BANCO
+}
+
+enum GeneroEnum {
+  ACAO
+  AVENTURA
+  COMEDIA
+  DRAMA
+  FICCAO_CIENTIFICA
+  TERROR
+  SUSPENSE
+  ROMANCE
+  FANTASIA
+  GUERRA
+  FAROESTE
+  ANIMACAO
+  MUSICAL
+  POLICIAL
+  DOCUMENTARIO
+}
+
+enum ClassificacaoIndicativaEnum {
+  LIVRE
+  A10
+  A12
+  A13
+  A16
+  A18
+}
+
+enum TipoFormaPagamentoEnum  <<enum>> {
+    CARTAO_CREDITO
+    CARTAO_DEBITO
+    PIX
+    BOLETO
+}
+
+class FormaPagamento {
+    - id: Long
+    - nome: String
+}
+
+enum StatusPagamentoEnum  <<enum>> {
+	CRIADO
+    CONFIRMADO
+    CANCELADO
+}
+
+class Pagamento {
+	- id: Long
+	- valor: double
+}
+
+class DadosPagamento {
+	- id: Long
+    - nome: String
+    - numero: String
+    - expiracao: String
+    - codigo: String
+}
+' Relacionamentos
+Pedido o-- Ingresso   : ingressos
+Ingresso o-- Sessao     : sessao
+Ingresso o-- Assento    : assento
+Sessao o-- Sala       : sala
+Sessao o-- Filme      : filme
+Assento o-- Sala       : sala
+Pagamento o-- Pedido : pedido
+Pagamento o-- FormaPagamento : formaPagamento
+
+' Relacionamentos com Enums
+Pedido o-- StatusPedidoEnum            : status
+Ingresso o-- TipoIngressoEnum            : tipo
+Filme o-- GeneroEnum                  : genero
+Filme o-- ClassificacaoIndicativaEnum : classificacao
+FormaPagamento o-- TipoFormaPagamentoEnum : tipo
+Pagamento o-- StatusPagamentoEnum : status
+DadosPagamento o-- Pagamento : pagamento
+
+@enduml

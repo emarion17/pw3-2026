@@ -1,0 +1,100 @@
+<div class="container-compra">
+  <div class="sidenav">
+    <div class="elementsNav">
+      <h1>{{ carrinho.sessao?.filme?.nome }}</h1>
+      <h2>{{ carrinho.sessao?.sala?.nome }}</h2>
+      <h3>{{ carrinho.sessao?.horario }}</h3>
+      <img class="capa" [src]="carrinho.sessao?.filme?.imagem" />
+    </div>
+  </div>
+
+  <div class="main">
+    <h2>Lugares</h2>
+
+    <table class="table-compra" id="lugares">
+      <tbody>
+        @for (entry of lugaresMap.entries(); track entry[0]) {
+        <tr class="fileira">
+          <td class="fileira-valor">{{ entry[0] }}</td>
+          <td class="fileira-assentos">
+            <table>
+              <tr>
+                @for (lugar of entry[1]; track lugar.id) {
+                <td class="fileira-assento">
+                  <app-assento
+                    [disponivel]="lugar.disponivel ?? true"
+                    [escolhido]="isMarcado(lugar)"
+                    [posicao]="lugar.posicao"
+                    (assentoClick)="marcar(lugar)">
+                  </app-assento>
+                </td>
+                } @empty { Sem registros }
+              </tr>
+            </table>
+          </td>
+        </tr>
+        } @empty { Sem registros }
+
+        <tr class="telao">
+          <td id="tela">Tela</td>
+        </tr>
+
+        <tr class="legenda legenda-menu">
+          <td>Legenda</td>
+        </tr>
+        <tr>
+          <td class="legenda disponivel">
+            <span class="circulo circulo-disponivel"></span> Disponível
+          </td>
+        </tr>
+        <tr>
+          <td class="legenda escolhido">
+            <span class="circulo circulo-escolhido"></span> Selecionado
+          </td>
+        </tr>
+        <tr>
+          <td class="legenda ocupado">
+            <span class="circulo circulo-ocupado"></span> Indisponível
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tipoIngresso">
+      <table class="tickets-table">
+        <thead>
+          <tr>
+            <th>Sala</th>
+            <th>Filme</th>
+            <th>Horário</th>
+            <th>Lugar</th>
+            <th>Preço</th>
+            <th>Tipo de Ingresso</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of carrinho.ingressos; track $index) {
+          <tr>
+            <td>{{ carrinho.sessao?.sala?.nome }}</td>
+            <td>{{ carrinho.sessao?.filme?.nome }}</td>
+            <td>{{ carrinho.sessao?.horario }}</td>
+            <td>{{ item.lugar?.fileira }}{{ item.lugar?.posicao }}</td>
+            <td class="price">{{ item.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
+            <td>
+              <select [(ngModel)]="item.tipo" (change)="atualizarPreco(item)" class="tipo-select">
+                <option value="NORMAL">Normal</option>
+                <option value="ESTUDANTE">Estudante</option>
+                <option value="BANCO">Banco</option>
+              </select>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+
+      <button mat-raised-button color="primary" class="finaliza" (click)="finalizar()">
+        Finalizar Compra
+      </button>
+    </div>
+  </div>
+</div>

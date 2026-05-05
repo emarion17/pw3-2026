@@ -1,0 +1,188 @@
+.container-compra {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 130px);
+}
+
+.main {
+  flex-grow: 30;
+  padding: 24px;
+}
+
+.sidenav {
+  flex-grow: 1;
+  width: 20%;
+  background-color: #1D1B20;
+  color: white;
+  border-right: 3px solid #673ab7;
+  margin-right: 16px;
+  padding: 16px;
+}
+
+h1, h2, h3 {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.2em; }
+h3 { font-size: 1em; color: #b39ddb; }
+
+.capa {
+  width: 80%;
+  margin: 16px auto 0;
+  display: block;
+  border-radius: 8px;
+}
+
+.table-compra {
+  width: 100%;
+  max-width: 100%;
+}
+
+.table-compra > tbody > tr > td {
+  padding: 6px;
+  line-height: 1.42857143;
+}
+
+.fileira-assentos {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.fileira-assento {
+  padding-right: 12px;
+}
+
+.fileira-valor {
+  align-self: center;
+  font-weight: 600;
+  color: #673ab7;
+}
+
+.fileira-assento input {
+  display: none;
+}
+
+#lugares .fileira {
+  display: flex;
+}
+
+.telao {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+#tela {
+  background: #1D1B20;
+  width: 100%;
+  font-size: 1.5vw;
+  padding: 0;
+  color: white;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.legenda-menu {
+  border-bottom: 2px solid #CAC4D0;
+}
+
+.legenda.disponivel { color: #0db6b5; }
+.legenda.ocupado { color: #797575; }
+.legenda.escolhido { color: #ff9800; }
+
+.circulo-disponivel { background: #0db6b5; }
+.circulo-ocupado { background: #a3a2a2; }
+.circulo-escolhido { background: #ff9800; }
+
+.circulo {
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  display: inline-block;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.legenda {
+  padding: 4px 0;
+}
+
+.tipoIngresso {
+  margin-top: 32px;
+}
+
+.tickets-table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.tickets-table th,
+.tickets-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tickets-table th {
+  background-color: #673ab7;
+  font-weight: 600;
+  color: white;
+}
+
+.tickets-table tr:hover {
+  background-color: #f5f0ff;
+}
+
+.price {
+  font-weight: 600;
+  color: #388e3c;
+}
+
+.tipo-select {
+  padding: 8px;
+  border: 1px solid #CAC4D0;
+  border-radius: 8px;
+  font-family: Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.tipo-select:focus {
+  outline: none;
+  border-color: #673ab7;
+}
+
+.finaliza {
+  margin-top: 16px;
+}
+
+@media screen and (max-width: 720px) {
+  .container-compra {
+    flex-flow: column;
+    margin: 0 auto;
+  }
+
+  .sidenav {
+    width: 100%;
+    border-right: none;
+    border-bottom: 3px solid #673ab7;
+    margin-right: 0;
+  }
+
+  .capa {
+    width: 40%;
+  }
+
+  .fileira-assento {
+    padding-right: 6px;
+  }
+}

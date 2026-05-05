@@ -1,0 +1,197 @@
+QUEM NÃO ENTREGOU A ATIVIDADE SUBSTITUTIVA, MOSTRAR HOJE!!
+----------------------------------------------------
+1 - Abrir o projeto pw3-ingressos-ui no VS-Code
+
+2 - Em um Terminal, executar o comando `npm install` para baixar as dependências do projeto
+
+3 - Executar a aplicação com `ng serve -o`
+
+4 - Crie o componente card-filme com o comando `ng g c shared/components/card-filme`
+
+5 - No arquivo card-filme.css, inclua:
+
+	.card-capa {
+	  max-width: 320px;
+	  background-color: #FEF7FF;
+	  border-radius: 12px;
+	  overflow: hidden;
+	}
+	
+	.card-capa img {
+	  width: 100%;
+	  height: 400px;
+	  object-fit: cover;
+	  display: block;
+	}
+	
+	.card-capa mat-card-actions {
+	  display: flex;
+	  justify-content: center;
+	  padding-bottom: 16px;
+	}
+	
+	.card-capa ul {
+	  list-style: none;
+	  padding: 0;
+	}
+	
+	.card-capa ul li {
+	  margin: 12px;
+	  font-weight: 400;
+	  font-size: 24px;
+	  line-height: 32px;
+	  color: #1D1B20;
+	  text-align: center;
+	}
+
+6 - No arquivo card-filme.html, substitua o conteúdo por:
+
+	<mat-card class="card-capa">
+	  <img mat-card-image src="" alt="Capa do filme">
+	  <mat-card-content>
+	    <ul>
+	      <li>NOME}</li>
+	      <li>DURACAO min</li>
+	    </ul>
+	  </mat-card-content>
+	  <mat-card-actions>
+	    <a mat-flat-button color="primary">VER DETALHES</a>
+	  </mat-card-actions>
+	</mat-card>
+
+7 - Crie o componente em-cartaz com o comando `ng g c shared/components/em-cartaz`
+
+8 - No arquivo em-cartaz.css, inclua:
+
+	.cartaz-container {
+	  padding: 32px 0;
+	}
+	
+	.cartaz-container h2 {
+	  color: #1D1B20;
+	  margin-bottom: 24px;
+	  font-size: 24px;
+	}
+
+9 - No arquivo em-cartaz.html, substitua o conteúdo por:
+
+	<div class="cartaz-container">
+	  <h2>Em Cartaz</h2>
+	  <div class="card-wrapper">
+	    <app-card-filme></app-card-filme>
+	  </div>
+	</div>
+
+
+10 - Abra o arquivo home.html e altere a linha `<h2>EM CARTAZ</h2>` por `<app-em-cartaz>`:
+
+<section class="homepage">
+  <app-banner src="banner-homepage.png"></app-banner>
+  <app-em-cartaz></app-em-cartaz>
+  <app-banner src="banner-homepage-rodape.png"></app-banner>
+</section>
+
+-----------------------------------------------------------------------------------------------------------
+
+1 - Vamos criar o componente Container para centralizar e padronizar a largura do conteúdo em toda a aplicação.
+	ng g c shared/components/container
+
+2 - Abra o arquivo container.html e apague o conteúdo
+
+3 - Inclua um <ng-content> que permite inserir conteúdo dentro de um componente vindo de fora do componente.
+
+4 - Altere o arquivo container.css:
+
+	:host {
+	  display: block;
+	  margin: 0 auto;
+	  max-width: 1048px;
+	  width: 90%;
+	}
+
+5 - Abra o arquivo em-cartaz.html e inclua o container criado:
+
+<app-container>
+	<div class="cartaz-container">
+	  <h2>Em Cartaz</h2>
+	  <div class="card-wrapper">
+	    <app-card-filme></app-card-filme>
+	  </div>
+	</div>
+</app-container>
+
+-----------------------------------------------------------------------------------------------------------
+
+1 - Precisaremos dos dados de filme para exibição nas telas. Assim, em outro Terminal, crie uma interface para modelo de dados:
+ng g interface core/model/filme
+
+2 - Defina os atributos:
+	export interface Filme {
+	  id: number;
+	  nome: string;
+	  duracao?: number;
+	  genero?: string;
+	  preco?: number;
+	  classificacao?: string;
+	  ano?: number;
+	  capa?: string;
+	  imagem?: string;
+	  diretor?: string;
+	  elenco?: string;
+	  descricao?: string;
+	  avaliacao?: number;
+	}
+
+3 - No arquivo card-filme.ts faça:
+
+@Input() filme!: Filme; //non-null assertion operator -> "Confia em mim, essa variável vai ter valor antes de ser usada."
+
+4 - Abra em-cartaz.ts e inclua:
+
+meuFilme: Filme = {id: 1, nome: 'Toy Story 5', duracao: 105, genero: 'ANIMACAO', classificacao: 'LIVRE', ano: 2026, capa: 'https://ingresso-a.akamaihd.net/prd/img/movie/toy-story-5/709f36bd-9b92-49ab-8046-677758834769.webp', diretor: 'Pete Docter', elenco: 'Tom Hanks, Tim Allen, Annie Potts, Tony Hale', descricao: 'Woody e Buzz embarcam em uma nova aventura que testa os limites da amizade e da imaginação.', avaliacao: 9.2 };
+
+5 - No arquivo em-cartaz.html inclua:
+
+	<app-card-filme [filme]="meuFilme"></app-card-filme>
+
+6 - No arquivo card-filme.html, substitua pelos atributos de Filme:
+
+<mat-card class="card-capa">
+  <img mat-card-image src="{{ filme.capa }}" alt="Capa do filme {{ filme.nome }}">
+  <mat-card-content>
+    <ul>
+      <li>{{filme.nome}}</li>
+      <li>{{filme.duracao }} min</li>
+    </ul>
+  </mat-card-content>
+  <mat-card-actions>
+    <a mat-flat-button color="primary" routerLink="/filmes/{{filme.id}}/detalhes">VER DETALHES</a>
+  </mat-card-actions>
+</mat-card>
+
+
+-----------------------------------------------------------------------------------------------------------
+
+1 - Altere o arquivo em-cartaz.ts para:
+
+filmes: Filme[] = [
+    {id: 1, nome: 'Toy Story 5', duracao: 105, genero: 'ANIMACAO', classificacao: 'LIVRE', ano: 2026, capa: 'https://ingresso-a.akamaihd.net/prd/img/movie/toy-story-5/709f36bd-9b92-49ab-8046-677758834769.webp', diretor: 'Pete Docter', elenco: 'Tom Hanks, Tim Allen, Annie Potts, Tony Hale', descricao: 'Woody e Buzz embarcam em uma nova aventura que testa os limites da amizade e da imaginação.', avaliacao: 9.2 },
+    {id: 2, nome: 'The Batman: Parte II', duracao: 160, genero: 'ACAO', classificacao: 'A14', ano: 2026, capa: 'https://www.quadrorama.com.br/imagens/quadro-decorativo/?quadro=2024/08/117-1.png', diretor: 'Matt Reeves', elenco: 'Robert Pattinson, Zoë Kravitz, Jeffrey Wright, Colin Farrell', descricao: 'Batman continua sua luta para limpar Gotham enquanto enfrenta novas ameaças e dilemas morais mais sombrios que nunca.', avaliacao: 9.0 }
+  ];
+
+2 - Inclua, no arquivo.html:
+
+@for (item of filmes; track item.id) {
+	<app-card-filme [filme]="item"></app-card-filme>
+}
+
+
+
+
+
+
+
+
+
+
+

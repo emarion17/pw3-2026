@@ -1,0 +1,23 @@
+<app-container>
+  <div class="form-container">
+    <h2>Novo lugar para sala: {{ sala.nome }}</h2>
+
+    <form>
+      <div class="form-section">
+        <div class="form-group">
+          <label for="fileira">Fileira:</label>
+          <input id="fileira" type="text" name="fileira" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label for="posicao">Posição:</label>
+          <input id="posicao" type="number" name="posicao" class="form-control" />
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" (click)="save()">
+          <mat-icon>save</mat-icon> Gravar
+        </button>
+      </div>
+    </form>
+  </div>
+</app-container>

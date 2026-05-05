@@ -1,0 +1,47 @@
+<app-container>
+  <div class="page-container">
+    <h2>Lista de Salas</h2>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" routerLink="/admin/salas/salva">
+        <mat-icon>add</mat-icon> Nova Sala
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of salas; track item.id) {
+          <tr>
+            <td class="item-title">{{ item.nome }}</td>
+            <td class="price">{{ item.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
+            <td class="actions-cell">
+              <button mat-raised-button color="primary" routerLink="/admin/salas/{{item.id}}/lugares">
+                <mat-icon>event_seat</mat-icon> Lugares
+              </button>
+              <button mat-raised-button color="primary" routerLink="/admin/salas/{{item.id}}/sessoes">
+                <mat-icon>movie</mat-icon> Sessões
+              </button>
+              <button mat-raised-button color="accent" (click)="edit(item.id)">
+                <mat-icon>edit</mat-icon> Editar
+              </button>
+              <button mat-raised-button color="warn" (click)="delete(item.id)">
+                <mat-icon>delete</mat-icon> Excluir
+              </button>
+            </td>
+          </tr>
+          } @empty {
+          <tr><td colspan="3" class="empty-msg">Sem registros</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</app-container>

@@ -1,0 +1,273 @@
+@startuml
+
+title Diagrama de Classes - Ingresso
+
+class Pedido {
+  - id: Integer
+  - dataCriacao: LocalDateTime
+}
+
+class Ingresso {
+  - id: Integer
+  - preco: Double
+}
+
+class Sessao {
+  - id: Integer
+  - data: LocalDate
+  - horario: LocalTime
+  - preco: Double
+}
+
+class Assento {
+  - id: Integer
+  - fileira: String
+  - posicao: Integer
+}
+
+class Sala {
+  - id: Integer
+  - nome: String
+  - preco: Double
+}
+
+class Filme {
+  - id: Long
+  - nome: String
+  - duracao: Duration
+  - ano: Integer
+  - capa: String
+  - diretor: String
+  - elenco: String
+  - descricao: String
+  - avaliacao: Double
+}
+
+enum StatusPedidoEnum {
+  PENDENTE
+  CANCELADO
+  CONCLUIDO
+}
+
+enum TipoIngressoEnum {
+  INTEIRO
+  ESTUDANTE
+  BANCO
+}
+
+enum SimNaoEnum {
+    N
+    S
+}
+
+enum GeneroEnum {
+  ACAO
+  AVENTURA
+  COMEDIA
+  DRAMA
+  FICCAO_CIENTIFICA
+  TERROR
+  SUSPENSE
+  ROMANCE
+  FANTASIA
+  GUERRA
+  FAROESTE
+  ANIMACAO
+  MUSICAL
+  POLICIAL
+  DOCUMENTARIO
+}
+
+enum ClassificacaoIndicativaEnum {
+  LIVRE
+  A10
+  A12
+  A13
+  A16
+  A18
+}
+
+enum TipoFormaPagamentoEnum  <<enum>> {
+    CARTAO_CREDITO
+    CARTAO_DEBITO
+    PIX
+    BOLETO
+}
+
+class FormaPagamento {
+    - id: Long
+    - nome: String
+}
+
+enum StatusPagamentoEnum <<enum>> {
+	CRIADO
+    CONFIRMADO
+    CANCELADO
+}
+
+class Pagamento {
+	- id: Long
+	- valor: double
+}
+
+abstract class DadosPagamento <<abstract>> {
+	- id: Long
+}
+
+class DadosCartao extends DadosPagamento {
+    - nome: String
+    - numero: String
+    - expiracao: String
+    - codigo: String
+}
+
+class DadosPix extends DadosPagamento {
+    - chave: String
+}
+
+class DadosBoleto extends DadosPagamento {
+    - linhaDigitavel: String
+    - codigoBarras: String
+    - vencimento: LocalDate
+}
+
+' Relacionamentos
+Pedido o-- Ingresso   : ingressos
+Ingresso o-- Sessao     : sessao
+Ingresso o-- Assento    : assento
+Sessao o-- Sala       : sala
+Sessao o-- Filme      : filme
+Assento o-- Sala       : sala
+Pagamento o-- Pedido : pedido
+Pagamento o-- FormaPagamento : formaPagamento
+
+' Relacionamentos com Enums
+Pedido o-- StatusPedidoEnum            : status
+Ingresso o-- TipoIngressoEnum            : tipo
+Filme o-- GeneroEnum                  : genero
+Filme o-- ClassificacaoIndicativaEnum : classificacao
+Filme o-- SimNaoEnum                  : emCartaz
+FormaPagamento o-- TipoFormaPagamentoEnum : tipo
+Pagamento o-- StatusPagamentoEnum : status
+DadosPagamento o-- Pagamento : pagamento
+
+@enduml
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@startuml
+
+left to right direction
+
+package b <<Rectangle>> {
+
+package controller {
+  class FilmeController
+}
+  
+package service {
+  class FilmeService
+}
+
+package dto {
+  record FilmeResponseDTO
+}
+
+}
+
+package a <<Rectangle>> {
+    package repository {
+        interface FilmeRepository
+    }
+
+    package SQLServer <<Database>> {
+        package TBL_FILME <<Rectangle>> {
+        }
+    }
+    
+    package entity {
+        record Filme
+    }
+
+}
+
+
+
+FilmeController -- FilmeService : > service
+FilmeService -- FilmeRepository : > repository
+FilmeRepository -- TBL_FILME
+FilmeService -- FilmeResponseDTO
+FilmeController -- FilmeResponseDTO
+FilmeService -- Filme
+FilmeRepository -- Filme
+
+@enduml
+
+
+
+
+
+
+
+@startuml
+
+left to right direction
+
+
+
+class FilmeController {
+    - service: FilmeService
+
+    + findAll(): List<Filme>
+    + findEmCartaz(): List<Filme>
+}
+
+class FilmeService {
+    - repository: FilmeRepository
+
+    + findAll(): List<Filme>
+    + findEmCartaz(): List<Filme>
+}
+
+interface FilmeRepository {
+    + findByEmCartaz(SimNaoEnum): List<Filme>
+}
+
+
+FilmeController -- FilmeService
+FilmeService -- FilmeRepository
+
+@enduml
+
+
+
+
+
+
+
+
+
+
+
+

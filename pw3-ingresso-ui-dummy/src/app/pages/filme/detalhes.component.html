@@ -1,0 +1,73 @@
+<app-container>
+  <div class="detalhes-container">
+    <h1>{{ filme.nome }}</h1>
+
+    <div class="detalhes-content">
+      <div class="poster">
+        <img [src]="filme.imagem" alt="{{ filme.nome }}" />
+      </div>
+
+      <div class="info">
+        <div class="info-item">
+          <label>Classificação:</label>
+          <span>{{ filme.classificacao }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Ano:</label>
+          <span>{{ filme.ano }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Diretores:</label>
+          <span>{{ filme.diretor }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Elenco:</label>
+          <span>{{ filme.elenco }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Descrição:</label>
+          <span>{{ filme.descricao }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Avaliação:</label>
+          <span class="rating">{{ filme.avaliacao | number:'1.1-1' }}</span>
+        </div>
+      </div>
+    </div>
+
+    @if (sessoes.length > 0) {
+    <h2>Sessões Disponíveis</h2>
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sala</th>
+            <th>Horário</th>
+            <th>Preço</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of sessoes; track item.id) {
+          <tr>
+            <td>{{ item.sala?.nome }}</td>
+            <td>{{ item.horario }}</td>
+            <td class="price">{{ item.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
+            <td>
+              <a mat-raised-button color="primary" routerLink="/sessao/{{item.id}}/lugares">
+                <mat-icon>shopping_cart</mat-icon> Comprar
+              </a>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+  </div>
+</app-container>

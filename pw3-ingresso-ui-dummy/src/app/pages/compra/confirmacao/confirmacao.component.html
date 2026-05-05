@@ -1,0 +1,101 @@
+<div class="confirmation-container">
+  <div class="confirmation-card">
+    <div class="confirmation-header">
+      <mat-icon class="success-icon">check_circle</mat-icon>
+      <h1>Pedido Confirmado!</h1>
+      <p class="order-number">Número do pedido: {{ order.id }}</p>
+    </div>
+
+    <div class="confirmation-body">
+      <div class="order-summary">
+        <h2>Resumo do Pedido</h2>
+
+        <div class="order-details">
+          <div class="detail-row">
+            <span>Data:</span>
+            <span>{{ order.date }}</span>
+          </div>
+          <div class="detail-row">
+            <span>Método de Pagamento:</span>
+            <span>{{ getPaymentMethodName(order.paymentMethod) }}</span>
+          </div>
+        </div>
+
+        <div class="order-items">
+          <div *ngFor="let item of order.items" class="order-item">
+            <span class="item-name">{{ item.name }} x {{ item.quantity }}</span>
+            <span class="item-price">{{ item.price * item.quantity | currency:'BRL' }}</span>
+          </div>
+        </div>
+
+        <div class="order-totals">
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span>{{ order.subtotal | currency:'BRL' }}</span>
+          </div>
+          <div class="total-row">
+            <span>Taxas:</span>
+            <span>{{ order.fees | currency:'BRL' }}</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total:</span>
+            <span>{{ order.total | currency:'BRL' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="showPixCode" class="pix-payment-info">
+        <h2>Pagamento via Pix</h2>
+        <div class="pix-code-container">
+          <div class="pix-instructions">
+            <p>1. Abra o app do seu banco</p>
+            <p>2. Escaneie o QR Code ou copie o código abaixo</p>
+            <div class="pix-copy-code">
+              <span class="pix-code">00020126580014BR.GOV.BCB.PIX0136123e4567-e12b-12d1-a456-4266554400005204000053039865405{{ order.total }}5802BR5925CINEMAX FILMES LTDA6009SAO PAULO61080540900062250521{{ order.id }}6304AD38</span>
+              <button mat-raised-button color="primary" (click)="copyPixCode()">
+                <mat-icon>content_copy</mat-icon> Copiar
+              </button>
+            </div>
+            <p>3. O pagamento será confirmado automaticamente</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="showBoleto" class="boleto-payment-info">
+        <h2>Pagamento via Boleto</h2>
+        <div class="boleto-container">
+          <div class="boleto-actions">
+            <button mat-raised-button>
+              <mat-icon>download</mat-icon> Baixar Boleto
+            </button>
+            <button mat-raised-button>
+              <mat-icon>email</mat-icon> Enviar por E-mail
+            </button>
+            <button mat-raised-button>
+              <mat-icon>print</mat-icon> Imprimir
+            </button>
+          </div>
+          <div class="boleto-instructions">
+            <p><strong>Vencimento:</strong> {{ getDueDate() | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Código de Barras:</strong> 34191.79001 01043.510047 91020.150008 5 87650000{{ order.total }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!showPixCode && !showBoleto" class="success-message">
+        <mat-icon>check_circle</mat-icon>
+        <p>Seu pagamento foi aprovado com sucesso!</p>
+        <p>Os ingressos foram enviados para o e-mail cadastrado.</p>
+      </div>
+    </div>
+
+    <div class="confirmation-footer">
+      <button mat-raised-button color="accent" (click)="printOrder()">
+        <mat-icon>print</mat-icon> Imprimir Comprovante
+      </button>
+      <button mat-raised-button color="primary" (click)="backToHome()">
+        <mat-icon>home</mat-icon> Voltar ao Início
+      </button>
+    </div>
+  </div>
+</div>

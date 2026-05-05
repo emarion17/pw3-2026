@@ -1,0 +1,159 @@
+<app-container>
+  <div class="page-container">
+
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sala</th>
+            <th>Lugar</th>
+            <th>Filme</th>
+            <th>Horário</th>
+            <th>Tipo do Ingresso</th>
+            <th>Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of carrinho.ingressos; track $index) {
+          <tr>
+            <td>{{ carrinho.sessao?.sala?.nome }}</td>
+            <td>{{ item.lugar?.fileira }}{{ item.lugar?.posicao }}</td>
+            <td>{{ carrinho.sessao?.filme?.nome }}</td>
+            <td>{{ carrinho.sessao?.horario }}</td>
+            <td>{{ item.tipo }}</td>
+            <td class="price">{{ item.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
+          </tr>
+          } @empty {
+          <tr><td colspan="6" class="empty-msg">Sem registros</td></tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" class="text-right"><strong>TOTAL</strong></td>
+            <td class="price"><strong>{{ total | currency:'BRL':'symbol':'1.2-2' }}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="payment-container">
+      <h2>Finalizar Pagamento</h2>
+      <form [formGroup]="paymentForm" (ngSubmit)="finalizar()">
+
+        <div class="form-section">
+          <h3>Dados Pessoais</h3>
+          <div class="form-group">
+            <label for="name">Nome completo</label>
+            <input type="text" id="name" formControlName="name" placeholder="Digite seu nome completo">
+            <div *ngIf="paymentForm.get('name')?.invalid && paymentForm.get('name')?.touched" class="error-message">
+              Por favor, informe seu nome completo.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" formControlName="email" placeholder="Digite seu e-mail">
+            <div *ngIf="paymentForm.get('email')?.invalid && paymentForm.get('email')?.touched" class="error-message">
+              Por favor, informe um e-mail válido.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Método de Pagamento</h3>
+          <div class="payment-methods">
+            <div class="payment-method" [class.active]="paymentMethod === 'credit'" (click)="selectPaymentMethod('credit')">
+              <mat-icon>credit_card</mat-icon>
+              <span>Cartão de Crédito</span>
+            </div>
+            <div class="payment-method" [class.active]="paymentMethod === 'debit'" (click)="selectPaymentMethod('debit')">
+              <mat-icon>credit_card</mat-icon>
+              <span>Cartão de Débito</span>
+            </div>
+            <div class="payment-method" [class.active]="paymentMethod === 'pix'" (click)="selectPaymentMethod('pix')">
+              <mat-icon>qr_code</mat-icon>
+              <span>Pix</span>
+            </div>
+            <div class="payment-method" [class.active]="paymentMethod === 'boleto'" (click)="selectPaymentMethod('boleto')">
+              <mat-icon>receipt</mat-icon>
+              <span>Boleto</span>
+            </div>
+          </div>
+        </div>
+
+        @if (showCardForm) {
+        <div class="form-section">
+          <h3>Dados do Cartão</h3>
+          <div class="form-group">
+            <label for="cardNumber">Número do Cartão</label>
+            <input type="text" id="cardNumber" formControlName="cardNumber" placeholder="0000 0000 0000 0000" maxlength="16">
+            <div *ngIf="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched" class="error-message">
+              Informe um número de cartão válido (16 dígitos).
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group col">
+              <label for="cardExpiry">Validade</label>
+              <input type="text" id="cardExpiry" formControlName="cardExpiry" placeholder="MM/AA" maxlength="5">
+              <div *ngIf="paymentForm.get('cardExpiry')?.invalid && paymentForm.get('cardExpiry')?.touched" class="error-message">
+                Informe uma data válida (MM/AA).
+              </div>
+            </div>
+            <div class="form-group col">
+              <label for="cardCvv">CVV</label>
+              <input type="text" id="cardCvv" formControlName="cardCvv" placeholder="000" maxlength="4">
+              <div *ngIf="paymentForm.get('cardCvv')?.invalid && paymentForm.get('cardCvv')?.touched" class="error-message">
+                Informe o CVV (3 ou 4 dígitos).
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" *ngIf="paymentMethod === 'credit'">
+            <label for="installments">Parcelamento</label>
+            <select id="installments" formControlName="installments">
+              <option value="1">1x sem juros</option>
+              <option value="2">2x sem juros</option>
+              <option value="3">3x sem juros</option>
+              <option value="4">4x sem juros</option>
+              <option value="5">5x sem juros</option>
+              <option value="6">6x sem juros</option>
+              <option value="7">7x com juros</option>
+              <option value="8">8x com juros</option>
+              <option value="9">9x com juros</option>
+              <option value="10">10x com juros</option>
+              <option value="11">11x com juros</option>
+              <option value="12">12x com juros</option>
+            </select>
+          </div>
+        </div>
+        }
+
+        @if (showPixInfo) {
+        <div class="form-section">
+          <h3>Pagamento via Pix</h3>
+          <div class="pix-info">
+            <p>Após confirmar o pedido, você receberá um QR Code para efetuar o pagamento.</p>
+            <p>O pedido será confirmado automaticamente após a confirmação do pagamento.</p>
+          </div>
+        </div>
+        }
+
+        @if (showBoletoInfo) {
+        <div class="form-section">
+          <h3>Pagamento via Boleto</h3>
+          <div class="boleto-info">
+            <p>Após confirmar o pedido, você poderá imprimir ou salvar o boleto bancário.</p>
+            <p>O pedido será confirmado após a compensação do pagamento, que pode levar até 3 dias úteis.</p>
+          </div>
+        </div>
+        }
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="paymentForm.invalid" class="submit-btn">
+          <mat-icon>payment</mat-icon> Pagar
+        </button>
+
+      </form>
+    </div>
+  </div>
+</app-container>

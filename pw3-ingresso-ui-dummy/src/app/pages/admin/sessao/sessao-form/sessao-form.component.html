@@ -1,0 +1,28 @@
+<app-container>
+  <div class="form-container">
+    <h2>Nova sessão para sala: {{ sala.nome }}</h2>
+
+    <form>
+      <div class="form-section">
+        <div class="form-group">
+          <label for="horario">Horário:</label>
+          <input id="horario" type="time" name="horario" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label for="filme">Filme:</label>
+          <select id="filme" name="filme" class="form-control">
+            <option value="">Selecione um filme</option>
+            @for (item of filmes; track item.id) {
+            <option value="{{item.id}}">{{ item.nome }}</option>
+            }
+          </select>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" (click)="save()">
+          <mat-icon>save</mat-icon> Gravar
+        </button>
+      </div>
+    </form>
+  </div>
+</app-container>

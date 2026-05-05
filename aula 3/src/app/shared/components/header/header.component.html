@@ -1,0 +1,26 @@
+<header class="app-header">
+  <mat-toolbar>
+    <a>
+      <img src="assets/imagens/logo.png">
+    </a>
+    <span class="spacer"></span>
+    <div class="links-toolbar">
+      <button mat-button color="primary">Em Cartaz</button>
+
+        <button mat-button color="primary" [matMenuTriggerFor]="adminMenu">Admin</button>
+        <mat-menu #adminMenu="matMenu">
+          <button mat-menu-item>Filmes</button>
+          <button mat-menu-item>Salas</button>
+        </mat-menu>
+
+        <a>
+          <img src="assets/icones/user.png">
+        </a>
+        <span class="usuario-nome"></span>
+        <button mat-stroked-button color="primary">SAIR</button>
+        <button mat-raised-button color="primary">CADASTRE-SE</button>
+        <button mat-stroked-button>LOGIN</button>
+      
+    </div>
+  </mat-toolbar>
+</header>

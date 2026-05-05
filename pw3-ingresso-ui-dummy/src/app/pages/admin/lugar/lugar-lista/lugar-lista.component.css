@@ -1,0 +1,46 @@
+.page-container {
+  padding: 32px 0;
+}
+
+h2 {
+  color: #1D1B20;
+  margin-bottom: 24px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.table-compra {
+  width: 100%;
+  max-width: 100%;
+}
+
+.table-compra > tbody > tr > td {
+  padding: 6px;
+  line-height: 1.42857143;
+}
+
+.fileira-assentos {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.fileira-assento {
+  padding-right: 12px;
+}
+
+.fileira-valor {
+  align-self: center;
+  font-weight: 600;
+  color: #673ab7;
+  font-size: 18px;
+}
+
+#lugares .fileira {
+  display: flex;
+}
+
+.actions-bottom {
+  text-align: center;
+  margin-top: 24px;
+}

@@ -1,0 +1,36 @@
+<app-container>
+  <div class="page-container">
+    <h2>{{ sala.nome }}</h2>
+
+    <table class="table-compra" id="lugares">
+      <tbody>
+        @for (entry of lugaresMap.entries(); track entry[0]) {
+        <tr class="fileira">
+          <td class="fileira-valor">{{ entry[0] }}</td>
+          <td class="fileira-assentos">
+            <table>
+              <tr>
+                @for (lugar of entry[1]; track lugar.id) {
+                  <td class="fileira-assento">
+                    <app-assento
+                      [disponivel]="false"
+                      [interativo]="false"
+                      [posicao]="lugar.posicao">
+                    </app-assento>
+                </td>
+                } @empty { Sem registros }
+              </tr>
+            </table>
+          </td>
+        </tr>
+        } @empty { Sem registros }
+      </tbody>
+    </table>
+
+    <div class="actions-bottom">
+      <button mat-raised-button color="primary" (click)="new()">
+        <mat-icon>add</mat-icon> Novo Lugar
+      </button>
+    </div>
+  </div>
+</app-container>

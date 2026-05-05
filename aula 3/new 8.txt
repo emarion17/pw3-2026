@@ -1,0 +1,207 @@
+1 - Copiar os arquivos da pasta 'aula20260310/imagens' para a pasta public
+
+2 - Criar o projeto pw3-ingressos-ui
+
+3 - Em um Terminal, adicione o angular material com deeppurple-amber:
+    ng add @angular/material
+
+4 - No arquivo app.component.css inclua o conteúdo de 'aula20260310/snippets/app-component-css.txt'
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+}
+
+
+
+
+
+
+
+ng g c shared/components/header
+
+
+
+
+header-component.css
+---------------------
+.app-header button {
+  margin: 0 16px;
+}
+
+.app-header button.mat-mdc-button {
+  color: white;
+}
+
+.app-header .spacer {
+  flex: 1 1 auto;
+}
+
+.app-header .mat-toolbar {
+  background-color: black;
+  color: white;
+  padding: 0 64px;
+}
+
+.app-header .links-toolbar > * {
+  margin-right: 20px;
+}
+
+.app-header .links-toolbar > *:first-child {
+  margin-right: 0;
+}
+
+.app-header img {
+  vertical-align: middle;
+}
+
+.app-header .mat-mdc-outlined-button:not(:disabled) {
+  border-color: #673ab7;
+  color: #673ab7;
+}
+
+
+header-component.html
+---------------------
+
+<header class="app-header">
+  <mat-toolbar>
+    <a>
+      <img src="assets/imagens/logo.png">
+    </a>
+    <span class="spacer"></span>
+    <div class="links-toolbar">
+      <button mat-button color="primary">Em Cartaz</button>
+
+        <button mat-button color="primary" [matMenuTriggerFor]="adminMenu">Admin</button>
+        <mat-menu #adminMenu="matMenu">
+          <button mat-menu-item>Filmes</button>
+          <button mat-menu-item>Salas</button>
+        </mat-menu>
+
+        <a>
+          <img src="assets/icones/user.png">
+        </a>
+        <span class="usuario-nome"></span>
+        <button mat-stroked-button color="primary">SAIR</button>
+        <button mat-raised-button color="primary">CADASTRE-SE</button>
+        <button mat-stroked-button>LOGIN</button>
+      
+    </div>
+  </mat-toolbar>
+</header>
+
+
+footer.component.css
+---------------------
+.app-footer {
+  background-color: black;
+  color: white;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+:host ::ng-deep .app-footer app-container {
+  display: block;
+  margin: 0;
+  max-width: none;
+  width: auto;
+  padding: 0 64px;
+}
+
+.app-footer .inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-footer .inner img {
+  max-width: 100%;
+  max-height: 40px;
+}
+
+.app-footer .inner ul {
+  padding: 0;
+  list-style: none;
+}
+
+.app-footer .inner ul.socials li {
+  text-align: center;
+}
+
+.app-footer .social-link {
+  display: inline-block;
+  margin: 0 12px;
+  text-decoration: none;
+}
+
+.app-footer .social-link img {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.app-footer .social-link img:hover {
+  opacity: 0.7;
+}
+
+.app-footer .socials button {
+  background: transparent !important;
+  color: white;
+}
+
+.app-footer .socials button::before {
+  background: transparent !important;
+}
+
+
+footer.component.html
+---------------------
+<footer class="app-footer">
+    <div class="inner">
+      <ul>
+        <li>
+          <img src="assets/imagens/logo-com-tagline.png">
+        </li>
+        <li>
+          Horário de atendimento: 08h - 20h (Segunda a Sábado)
+        </li>
+        <li>
+          Desenvolvido por Horácio Ingressos. Todos os direitos reservados.
+        </li>
+      </ul>
+      <ul class="socials">
+        <li>Acesse nossas redes:</li>
+        <li>
+          <a href="#" class="social-link">
+            <img src="assets/icones/whatsapp.png">
+          </a>
+          <a href="#" class="social-link">
+            <img src="assets/icones/instagram.png">
+          </a>
+          <a href="#" class="social-link">
+            <img src="assets/icones/twitter.png">
+          </a>
+        </li>
+      </ul>
+    </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+

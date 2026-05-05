@@ -1,0 +1,67 @@
+curl --location 'localhost:8090/filmes' \
+--header 'Content-Type: application/json' \
+--data '{
+  "nome": "Superman: Legacy",
+  "duracao": "PT2H10M",
+  "genero": "ACAO",
+  "classificacao": "A12",
+  "ano": 2025,
+  "capa": "https://ingresso-a.akamaihd.net/prd/img/movie/superman/a396d4f6-5dc4-4eca-a40e-18bcc52abe05.webp",
+  "diretor": "James Gunn",
+  "elenco": "David Corenswet, Rachel Brosnahan, Nathan Fillion, Isabela Merced",
+  "descricao": "Clark Kent começa sua jornada como Superman, tentando equilibrar sua herança kryptoniana e sua vida humana em Metropolis.",
+  "avaliacao": 8.5,
+  "emCartaz": "N"
+}
+'
+
+   "nome": "Quarteto Fantástico",
+    "duracao": "PT2H",
+    "genero": "ACAO",
+    "classificacao": "A12",
+    "ano": 2025,
+    "capa": "https://m.media-amazon.com/images/S/pv-target-images/b20ff56053e2b6c9c450b76434ee02c0d1e2e88565ea70838a386f83c3ccb31a.jpg",
+    "diretor": "Matt Shakman",
+    "elenco": "Pedro Pascal, Vanessa Kirby, Ebon Moss-Bachrach, Joseph Quinn",
+    "descricao": "Os lendários heróis da Marvel enfrentam um novo desafio enquanto exploram os limites da ciência e do multiverso.",
+    "avaliacao": 8.0,
+  "emCartaz": "N"
+
+
+  "nome": "Capitão América: Admirável Mundo Novo",
+    "duracao": "PT2H15M",
+    "genero": "ACAO",
+    "classificacao": "A12",
+    "ano": 2025,
+    "capa": "https://ingresso-a.akamaihd.net/prd/img/movie/capitao-america-admiravel-mundo-novo/32bec8c8-408b-4a52-950c-511bb281cf25.webp",
+    "diretor": "Julius Onah",
+    "elenco": "Anthony Mackie, Harrison Ford, Danny Ramirez, Liv Tyler",
+    "descricao": "Sam Wilson assume plenamente o manto do Capitão América, enfrentando conspirações globais e dilemas morais em um novo mundo instável.",
+    "avaliacao": 7.8,
+  "emCartaz": "N"
+
+
+    "nome": "Toy Story 5",
+    "duracao": "PT1H45M",
+    "genero": "ANIMACAO",
+    "classificacao": "LIVRE",
+    "ano": 2026,
+    "capa": "https://ingresso-a.akamaihd.net/prd/img/movie/toy-story-5/709f36bd-9b92-49ab-8046-677758834769.webp",
+    "diretor": "Pete Docter",
+    "elenco": "Tom Hanks, Tim Allen, Annie Potts, Tony Hale",
+    "descricao": "Woody e Buzz embarcam em uma nova aventura que testa os limites da amizade e da imaginação.",
+    "avaliacao": 9.2,
+  "emCartaz": "S"
+
+
+  "nome": "The Batman: Parte II",
+  "duracao": "PT2H40M",
+  "genero": "ACAO",
+  "classificacao": "A14",
+  "ano": 2026,
+  "capa": "https://m.media-amazon.com/images/M/MV5BOTkwOTZlNWEtN2YxMS00MzY0LWExMzItN2RjMzYzZjFkZGJlXkEyXkFqcGc@._V1_.jpg",
+  "diretor": "Matt Reeves",
+  "elenco": "Robert Pattinson, Zoë Kravitz, Jeffrey Wright, Colin Farrell",
+  "descricao": "Batman continua sua luta para limpar Gotham enquanto enfrenta novas ameaças e dilemas morais mais sombrios que nunca.",
+  "avaliacao": 9.0,
+  "emCartaz": "S"
